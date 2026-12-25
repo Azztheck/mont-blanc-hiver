@@ -18,6 +18,8 @@ export default A => {
   A.MISE.marge = 20; A.MISE.rect = d => { const w = innerWidth, h = innerHeight; on(document.body, 'bande', bande(d)); on(document.body, 'tel', tel());
     if (tel()) { const b = h - (d ? 208 : 204), v = d ? Math.floor((b - 3) / 2) : b; vide(0, v + 3, w, v); return [0, 0, w, v]; }
     const g = C.contains('det') ? Math.min(392, w * .45) : bande(d) ? 184 : 392, l = d ? Math.floor((w - g - 3) / 2) : w - g; document.body.style.setProperty('--g', g + 'px'); vide(g + l + 3, 0, l, h); return [g, 0, l, h]; };
+  const geste = el('<div id="geste" role="group" aria-label="Ce que fait la souris"><button data-g="" aria-pressed="true">Tourner</button><button data-g="1" aria-pressed="false">Déplacer</button></div>');
+  geste.onclick = e => { const b = e.target.closest('button'); if (!b) return; A.main(!!b.dataset.g); for (const x of geste.children) x.setAttribute('aria-pressed', x === b); b.blur(); };
   const vide = (x, y, w, h) => Object.assign($('#video').style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', right: 'auto', bottom: 'auto' });
   const V = $('#voie'), sv = V.querySelector('svg'), h1 = p.querySelector('h1'), ch = p.querySelector('.ch'), bt = {}; p.querySelectorAll('[data-a]').forEach(b => bt[b.dataset.a] = b);
   let B = [], X, Y, der = -1;

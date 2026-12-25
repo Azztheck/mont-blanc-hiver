@@ -11,12 +11,15 @@ export class Nav {
     el.addEventListener('mousedown', e => e.button === 1 && e.preventDefault());
     el.addEventListener('wheel', e => { e.preventDefault(); if (!this.enabled) return; const u = e.deltaMode === 1 ? 3 : e.deltaMode === 2 ? 1 : 100, n = clamp(-e.deltaY / u, -3, 3);
       if (n * this.reste < 0) this.reste = 0; this.reste = clamp(this.reste + n, -8, 8); this.piv = this.touche(...pos(e)); change(); }, { passive: false });
-    el.addEventListener('pointerdown', e => { if (!this.enabled) return; const p = pos(e); this.doigts.set(e.pointerId, p); try { el.setPointerCapture(e.pointerId); } catch {} this.reste = 0;
-      this.mode = this.doigts.size > 1 ? 'deux' : e.button === 1 ? 'zoom' : e.button === 2 || e.shiftKey ? 'glisse' : 'tourne'; this.piv = this.touche(...this.milieu()); this.ecart = this.span(); });
-    el.addEventListener('pointermove', e => { const a = this.doigts.get(e.pointerId); if (!a || !this.enabled) return; const m0 = this.milieu(), p = pos(e); this.doigts.set(e.pointerId, p); const m = this.milieu(), dx = m[0] - m0[0], dy = m[1] - m0[1];
+    // le mode suit les boutons réellement enfoncés : droit, Maj, Ctrl ou l'interrupteur « Déplacer » = glisser sans tourner
+    const voulu = e => this.doigts.size > 1 ? 'deux' : e.buttons & 4 ? 'zoom' : e.buttons & 2 || e.shiftKey || e.ctrlKey || this.main ? 'glisse' : 'tourne';
+    const prise = e => { this.avant?.(); if (!this.enabled) return; const p = pos(e); this.doigts.set(e.pointerId, p); try { el.setPointerCapture(e.pointerId); } catch {} this.reste = 0;
+      this.mode = voulu(e); this.piv = this.touche(...this.milieu()); this.ecart = this.span(); el.style.cursor = this.mode === 'glisse' ? 'move' : 'grabbing'; };
+    el.addEventListener('pointerdown', prise);
+    el.addEventListener('pointermove', e => { const souris = e.pointerType === 'mouse', a = this.doigts.get(e.pointerId); if (souris && this.enabled && e.buttons && (!a || this.mode !== voulu(e))) return prise(e); if (!a || !this.enabled) return; const m0 = this.milieu(), p = pos(e); this.doigts.set(e.pointerId, p); const m = this.milieu(), dx = m[0] - m0[0], dy = m[1] - m0[1];
       if (this.mode === 'tourne') this.tourne(-dx * .0045, -dy * .0045); else if (this.mode === 'zoom') this.reste = clamp(this.reste - dy / 22, -8, 8); else this.glisse(dx, dy);
       if (this.mode === 'deux') { const s = this.span(); if (s > 20 && this.ecart > 20) { const d = cam.position.distanceTo(this.piv); this.avance(d * (1 - this.ecart / s)); } this.ecart = s; } change(); });
-    const fin = e => { if (!this.doigts.delete(e.pointerId)) return; if (this.doigts.size) { this.mode = 'tourne'; this.piv = this.touche(...this.milieu()); } else { this.mode = null; this.recentre(); } };
+    const fin = e => { if (!this.doigts.delete(e.pointerId)) return; if (this.doigts.size) { this.mode = 'tourne'; this.piv = this.touche(...this.milieu()); } else { this.mode = null; el.style.cursor = ''; this.recentre(); } };
     el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
     el.addEventListener('dblclick', e => { if (!this.enabled) return; const h = this.touche(...pos(e)); if (!h.ciel) this.surDouble?.(h); });
   }

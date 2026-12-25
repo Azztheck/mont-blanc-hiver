@@ -1,6 +1,6 @@
-import { onglet as horaire } from './horaire.js?v=5';
-import { onglet as meteo } from './meteo.js?v=5';
-import topo from './ui/topo.js?v=5';
+import { onglet as horaire } from './horaire.js?v=6';
+import { onglet as meteo } from './meteo.js?v=6';
+import topo from './ui/topo.js?v=6';
 import * as THREE from 'three';
 import { Nav } from './nav.js';
 import { VIDEOS } from './videos.js';
@@ -253,7 +253,7 @@ function arretMarche() { if (marche) { marche = null; ctl.enabled = true; $('#li
 function poseMarche() { const p = surVoie(posS), av = surVoie(Math.min(LON, posS + 45)), ar = surVoie(Math.max(0, posS - 16)); const q = ar.clone(); q.y = Math.max(ar.y, p.y, sol(ar.x, ar.z)) + 6.5;
   if (posS + 45 > LON) av.copy(p).add(p.clone().sub(ar).setY(0)); av.y += 1.5; const k = marche.k; marche.k = Math.min(1, k + .03); cam.position.lerp(q, k < 1 ? .12 : .1); ctl.target.lerp(av, k < 1 ? .12 : .07); cam.lookAt(ctl.target); }
 $('#lire').onclick = () => { if (synchro()) { ytDit(yt.etat === 1 ? 'pauseVideo' : 'playVideo'); return; } if (pov) { if (posS >= LON - 5) povPose(0); pov.auto = !pov.auto; if (pov.auto) { pov.x = surVoie(posS).x; } $('#lire').textContent = pov.auto ? '❚❚' : '▶'; redessine(); return; } if (marche) { arretMarche(); return; } if (posS >= LON - 5) posS = 0; vol = null; marche = { k: 0, t: performance.now() }; ctl.enabled = false; $('#lire').textContent = '❚❚'; const p = surVoie(posS); cam.position.copy(surVoie(Math.max(0, posS - 16))).y = p.y + 9; ctl.target.copy(surVoie(Math.min(LON, posS + 45))); redessine(); };
-ren.domElement.addEventListener('pointerdown', () => { vol = null; arretMarche(); });
+ctl.avant = () => { vol = null; arretMarche(); };
 ren.domElement.addEventListener('wheel', () => { vol = null; arretMarche(); }, { passive: true });
 
 // ---------- profil ----------
@@ -286,7 +286,7 @@ function remplit() {
   const c = $('#corps'); c.scrollTop = 0;
   if (ong === 'passage') {
     if (courant < 0) { const dp = PTS.reduce((a, p, i) => i > 9 && i % 10 === 0 ? a + Math.max(0, p.y - PTS[i - 10].y) : a, 0);
-      c.innerHTML = `<h1>La voie du Goûter en hiver</h1><p>Choisis un passage sur la voie à gauche, ou zoome n'importe où : le long de la voie, le relief est précis à 50 cm.</p><div class="faits"><div><b>${(LON / 1000).toFixed(1).replace('.', ',')} km</b><span>aller depuis Bellevue</span></div><div><b>${Math.round(dp / 10) * 10} m</b><span>de montée cumulée</span></div></div><h2>Se déplacer</h2><ul><li>Molette : avancer vers ce que tu vises, vite de loin, doucement à moins de 15 m</li><li>Double clic : voler jusqu'à cet endroit</li><li>ZQSD ou flèches : voler, E monte, A descend, Maj accélère</li><li>Clic gauche : tourner autour du point attrapé</li><li>Clic droit : se déplacer sans tourner</li><li><b>Marcher dedans</b> : à hauteur d'yeux, avec ZQSD ou le clic droit</li><li><b>Vidéo 360</b> : la 3D et la vraie vidéo côte à côte, elles tournent ensemble</li><li><b>Réglages</b> : soleil, neige, pentes, accidents</li></ul><p class="src" style="margin-top:14px">La neige est simulée selon la pente. Le relief a été mesuré par avion, il ne montre ni la neige, ni les crevasses, ni les corniches du jour.</p>`; return; }
+      c.innerHTML = `<h1>La voie du Goûter en hiver</h1><p>Choisis un passage sur la voie à gauche, ou zoome n'importe où : le long de la voie, le relief est précis à 50 cm.</p><div class="faits"><div><b>${(LON / 1000).toFixed(1).replace('.', ',')} km</b><span>aller depuis Bellevue</span></div><div><b>${Math.round(dp / 10) * 10} m</b><span>de montée cumulée</span></div></div><h2>Se déplacer</h2><ul><li>Molette : avancer vers ce que tu vises, vite de loin, doucement à moins de 15 m</li><li>Double clic : voler jusqu'à cet endroit</li><li>ZQSD ou flèches : voler, E monte, A descend, Maj accélère</li><li>Clic gauche : tourner autour du point attrapé</li><li>Clic droit, ou l'interrupteur « Déplacer » en bas à droite : bouger sans tourner</li><li><b>Marcher dedans</b> : à hauteur d'yeux, avec ZQSD ou le clic droit</li><li><b>Vidéo 360</b> : la 3D et la vraie vidéo côte à côte, elles tournent ensemble</li><li><b>Réglages</b> : soleil, neige, pentes, accidents</li></ul><p class="src" style="margin-top:14px">La neige est simulée selon la pente. Le relief a été mesuré par avion, il ne montre ni la neige, ni les crevasses, ni les corniches du jour.</p>`; return; }
     const p = PASSAGES[courant], e = V.ensoleille[Math.min(V.ensoleille.length - 1, Math.round(p.s / 100))].filter(h => h <= 17), vids = mem('videos', {})[p.id] || []; let mx = 0; const a = Math.max(0, p.s - 200) / V.pas | 0; for (let i = a; i < Math.min(PTS.length, a + 80); i++) mx = Math.max(mx, V.pts[i][3]);
     c.innerHTML = `<h1>${p.nom}</h1><p>${p.texte}</p><div class="faits"><div><b>${Math.round(p.pos.y)} m</b><span>altitude</span></div><div><b>${mx}°</b><span>pente max du terrain à 200 m près</span></div><div><b>${e.length ? hm(e[0] * 60) : 'jamais'}</b><span>arrivée du soleil fin janvier, à 30 min près</span></div><div><b>${e.length ? hm(e[e.length - 1] * 60) : '–'}</b><span>dernier soleil</span></div></div>
     ${p.stop ? `<div class="stop"><b>Demi-tour si</b><br>${p.stop}<br><b style="display:inline-block;margin-top:6px">Où se replier</b><br>${TECH[p.id].sortie}</div>` : `<div class="stop"><b>Où se replier</b><br>${TECH[p.id].sortie}</div>`}
@@ -399,6 +399,6 @@ const att = setInterval(() => { if (cache.get('0_0_0')?.etat === 2) { clearInter
 window.__mb = { sauter, redessine, az360: () => P360[yt.id] ? a360(yt.id, ytTemps()).az : NaN, dit: ytDit, lance360: (id, t) => { if (!duo) duoOn(); main = 0; libre = false; pov.regarde = false; lance(id, t); }, yt: () => ({ ...yt, tt: ytTemps() }), posS: () => posS, voie: s => surVoie(s), cam, ctl, cache, aller, ren, sol, vol: () => vol, pov: () => pov, etat: () => ({ file: file.length, actifs, vis: [...cache.values()].filter(t => t.mesh?.visible).length, max: Math.max(...[...cache.values()].filter(t => t.mesh?.visible).map(t => t.l)) }), va: s => { posS = s; majInfo(); } };
 
 // ---------- interface (ui/topo.js) ----------
-topo({ MISE, son: mettreSon, P: PASSAGES, PTS, LON, pas: V.pas, temps, duree, va, ensemble, sauter, taille, redessine, onglet, details, duoOn, duoOff, povOn, videos: VIDEOS, vite: d => povVitesse(pov.v + d),
+topo({ MISE, main: v => ctl.main = v, son: mettreSon, P: PASSAGES, PTS, LON, pas: V.pas, temps, duree, va, ensemble, sauter, taille, redessine, onglet, details, duoOn, duoOff, povOn, videos: VIDEOS, vite: d => povVitesse(pov.v + d),
   fini: () => !$('#charge') || $('#charge').style.opacity === '0',
   etat: () => { const d = pov ? pov.lacet : Math.atan2(ctl.target.x - cam.position.x, -(ctl.target.z - cam.position.z)); return { i: courant, s: posS, alt: surVoie(posS).y, pente: V.pts[Math.min(PTS.length - 1, Math.round(posS / V.pas))][3], pov: !!pov, duo, auto: !!(marche || pov?.auto || duo && yt.etat === 1), az: ((d * 180 / Math.PI) % 360 + 360) % 360, kmh: pov ? VIT[pov.v] * 3.6 | 0 : 0, clip, son }; } });
