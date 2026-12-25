@@ -6,7 +6,7 @@ const PLANS = [
   { id: '3a', nom: '3 jours, sommet depuis Tête Rousse', vu: "On dort au Goûter en redescendant : pas de course contre la dernière benne", d: [9.25, 5, 8], j: [['bas', 'tr'], ['tr', 'haut', 'gouter'], ['gouter', 'bas']] },
   { id: '3b', nom: '3 jours, sommet depuis le Goûter', vu: "Le sommet le plus court, mais tout le retour le même jour", d: [9.25, 9, 4], j: [['bas', 'tr'], ['tr', 'gouter'], ['gouter', 'haut', 'bas']] },
   { id: '2t', nom: '2 jours par Tête Rousse', vu: "Fait en mars 2025, à ski à la descente. Tenté à pied en décembre 2013", d: [9.25, 5], j: [['bas', 'tr'], ['tr', 'haut', 'bas']] },
-  { id: '2g', nom: '2 jours par le Goûter', vu: "Le plus fréquent en été et en novembre. En janvier, la première journée finit de nuit", d: [9.25, 4], j: [['bas', 'gouter'], ['gouter', 'haut', 'bas']] }];
+  { id: '2g', nom: '2 jours par le Goûter', vu: "Le plus fréquent en été et en novembre. En janvier, on arrive juste avant la nuit, sans marge", d: [9.25, 4], j: [['bas', 'gouter'], ['gouter', 'haut', 'bas']] }];
 const VRAIES = [
   ['Mars 2025, sommet, seul, à ski', 1747969, 'Bellevue 12h30, Tête Rousse 17h. Départ 7h30, Goûter 10h30, Dôme 12h45, sommet 15h30, Nid d\'Aigle 19h'],
   ['Mars 2023, sommet, seul', 1515192, '3 jours, des Houches aux Houches : vendredi 9h, dimanche 15h'],

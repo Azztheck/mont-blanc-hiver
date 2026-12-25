@@ -1,6 +1,6 @@
-import { onglet as horaire } from './horaire.js?v=4';
-import { onglet as meteo } from './meteo.js?v=4';
-import topo from './ui/topo.js?v=4';
+import { onglet as horaire } from './horaire.js?v=5';
+import { onglet as meteo } from './meteo.js?v=5';
+import topo from './ui/topo.js?v=5';
 import * as THREE from 'three';
 import { Nav } from './nav.js';
 import { VIDEOS } from './videos.js';
