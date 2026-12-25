@@ -51,3 +51,4 @@ button:focus-visible{outline:3px solid #ffb000;outline-offset:1px}
 #etiq,.et,canvas#vue,#voie,#topo,#vcadre{user-select:none;-webkit-user-select:none}.et{outline:none;touch-action:none}
 .tient #etiq,.tient .et{pointer-events:none!important}.tient canvas#vue,.tient #vcadre{cursor:move!important}
 .etages small.plie{white-space:normal}
+.etages:not(.tron) td{padding:5px 4px 5px 6px}.etages:not(.tron) small{font-size:12px;letter-spacing:-.01em}.etages:not(.tron) th{padding-right:4px}
