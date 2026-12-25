@@ -11,8 +11,8 @@ export class Nav {
     el.addEventListener('mousedown', e => e.button === 1 && e.preventDefault());
     el.addEventListener('wheel', e => { e.preventDefault(); if (!this.enabled) return; const u = e.deltaMode === 1 ? 3 : e.deltaMode === 2 ? 1 : 100, n = clamp(-e.deltaY / u, -3, 3);
       if (n * this.reste < 0) this.reste = 0; this.reste = clamp(this.reste + n, -8, 8); this.piv = this.touche(...pos(e)); change(); }, { passive: false });
-    // le mode suit les boutons réellement enfoncés : droit, Maj, Ctrl ou l'interrupteur « Déplacer » = glisser sans tourner
-    const voulu = e => this.doigts.size > 1 ? 'deux' : e.buttons & 4 ? 'zoom' : e.buttons & 2 || e.shiftKey || e.ctrlKey || this.main ? 'glisse' : 'tourne';
+    // le mode suit les boutons réellement enfoncés : gauche = tourner, droit (ou Maj, Ctrl) = déplacer sans tourner
+    const voulu = e => this.doigts.size > 1 ? 'deux' : e.buttons & 4 ? 'zoom' : e.buttons & 2 || e.shiftKey || e.ctrlKey ? 'glisse' : 'tourne';
     const prise = e => { this.avant?.(); if (!this.enabled) return; const p = pos(e); this.doigts.set(e.pointerId, p); try { el.setPointerCapture(e.pointerId); } catch {} this.reste = 0;
       this.mode = voulu(e); this.piv = this.touche(...this.milieu()); this.ecart = this.span(); el.style.cursor = this.mode === 'glisse' ? 'move' : 'grabbing'; };
     el.addEventListener('pointerdown', prise);
