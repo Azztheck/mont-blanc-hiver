@@ -1,0 +1,18 @@
+{
+ "redige": "2026-12-25",
+ "jour": "2026-12-26",
+ "titre": "Humidification du manteau neigeux avec le soleil, quelques plaques à vent dans la neige récente en altitude.",
+ "haut": 2,
+ "bas": 2,
+ "alt": null,
+ "phrase": "Indice de risque limité.",
+ "types": [
+  "neige ventée",
+  "neige humide"
+ ],
+ "plaques": 2400,
+ "suite": {
+  "jour": "2026-12-27",
+  "indice": 3
+ }
+}

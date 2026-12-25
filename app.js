@@ -1,6 +1,6 @@
-import { onglet as horaire } from './horaire.js?v=6';
-import { onglet as meteo } from './meteo.js?v=6';
-import topo from './ui/topo.js?v=6';
+import { onglet as horaire } from './horaire.js?v=7';
+import { onglet as meteo } from './meteo.js?v=7';
+import topo from './ui/topo.js?v=7';
 import * as THREE from 'three';
 import { Nav } from './nav.js';
 import { VIDEOS } from './videos.js';
@@ -274,7 +274,7 @@ cp.addEventListener('pointerdown', e => { tire = true; cp.setPointerCapture(e.po
 // ---------- panneaux ----------
 const mem = (k, d) => { try { return JSON.parse(localStorage.getItem('mb-' + k)) ?? d; } catch { return d; } }, garde = (k, x) => localStorage.setItem('mb-' + k, JSON.stringify(x));
 const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let ong = 'passage';
-function onglet(o) { ong = o; $$('#onglets [data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o)); fiche(); }
+function onglet(o) { ong = o; $$('#onglets [data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o)); const l = document.body.classList, g = o === 'meteo'; if (l.contains('large') !== g) { l.toggle('large', g); taille(); } fiche(); }
 const duree = h => `${h | 0}h${String(Math.round((h % 1) * 60) % 60).padStart(2, '0')}`;
 const STAT_JANVIER = "Du 20 au 31 janvier, de 2022 à 2026, la même règle donne <b>5 jours « Bon » sur 60</b>, dont 4 en 2022. Le vent restait sous 30 km/h 17 jours sur 60. Gardez des dates souples.</p><p class='src'>Calcul sur les archives du modèle américain seul (scripts/stat_janvier.mjs).";
 function temps(a, b, rythme) { let t = 0; const pas = 50, sens = a < b ? 1 : -1; for (let s = a; sens * (b - s) > 0; s += pas * sens) { const p = surVoie(s), q = surVoie(s + pas * sens), dz = q.y - p.y; t += (pas / 1000 + Math.abs(dz) / 100) / (rythme * (dz < 0 ? 1.7 : 1) * (p.y > 3800 ? .9 : 1) * (s > 8890 && s < 9640 ? .7 : 1)); } return t; }
@@ -297,7 +297,7 @@ function remplit() {
     const aj = () => { const u = $('#lien').value.trim(); if (/^https?:\/\//.test(u)) sauve([...vids, u]); else $('#lien').placeholder = 'Il faut un lien qui commence par https://'; };
     if ($('#voirv')) $('#voirv').onclick = () => duoOn(p.id); $('#ajv').onclick = aj; $('#lien').onkeydown = e => e.key === 'Enter' && aj(); $$('#vids button').forEach(b => b.onclick = () => sauve(vids.filter((_, i) => i !== +b.dataset.i)));
   } else if (ong === 'planning') horaire(c, { P: PASSAGES, LON, relief: temps, mem, garde });
-  else if (ong === 'meteo') meteo(c, STAT_JANVIER);
+  else if (ong === 'meteo') meteo(c, { STAT: STAT_JANVIER, P: PASSAGES, PTS, pas: V.pas, va: i => { povOff(); arretMarche(); courant = i; posS = PASSAGES[i].s; voler(poseVue(PASSAGES[i]), PASSAGES[i].pos); majInfo(); } });
   else if (ong === 'matos') {
     const m = mem('matos', {}), tot = Object.values(MATOS).flat().length, nb = () => Object.values(m).filter(Boolean).length;
     c.innerHTML = `<h1>Matos</h1><p id="nb"></p>` + Object.entries(MATOS).map(([g, l]) => `<h2>${g}</h2>` + l.map(x => `<label class="ch"><input type="checkbox" data-x="${esc(x)}" ${m[x] ? 'checked' : ''}>${x}</label>`).join('')).join('');
