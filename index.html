@@ -47,14 +47,15 @@ label.ch{display:flex;gap:9px;padding:4px 0;cursor:pointer;align-items:flex-star
  #fiche{width:100%;top:38vh}.det #cred,#cred{display:none}#liste{right:14px;width:auto;max-height:55vh}#liste button{padding:10px}
  #video{left:0;top:42vh}.duo .leg{max-width:calc(100vw - 28px);display:none!important}#vcadre{aspect-ratio:16/9;flex:none}#vtxt{padding:8px 14px 4px}.duo #pcroix{bottom:calc(58vh + 10px)}.duo #paide,#paide{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="ui/topo.css?v=4"></head><body>
 <canvas id="vue"></canvas><div id="etiq"></div>
 <nav id="liste" aria-label="Passages" hidden></nav>
 <div id="reglages" hidden>
  <label for="hh">Soleil fin janvier <output id="ho"></output></label><input id="hh" type="range" min="480" max="1050" step="10" value="930">
  <label>Neige d'hiver <input type="checkbox" id="chiver" checked></label><label>Noms <input type="checkbox" id="bnoms" checked></label><label>Pentes raides <input type="checkbox" id="bpente"></label><label>Zones d'accidents <input type="checkbox" id="bacc"></label>
 </div>
-<aside id="fiche"><div id="onglets"><button data-o="passage" aria-pressed="true">Passage</button><button data-o="planning" aria-pressed="false">Horaire</button><button data-o="matos" aria-pressed="false">Matos</button><button data-o="infos" aria-pressed="false">Infos</button><button id="ferme" aria-label="Fermer">✕</button></div><div id="corps"></div></aside>
+<aside id="fiche"><div id="onglets"><button data-o="passage" aria-pressed="true">Passage</button><button data-o="planning" aria-pressed="false">Horaire</button><button data-o="meteo">Météo</button><button data-o="matos" aria-pressed="false">Matos</button><button data-o="infos" aria-pressed="false">Infos</button><button id="ferme" aria-label="Fermer">✕</button></div><div id="corps"></div></aside>
 <div id="leg" class="leg"><span><i style="background:#ffe14a"></i>30-35°</span><span><i style="background:#ff9330"></i>35-40°</span><span><i style="background:#f0413c"></i>40-45°</span><span><i style="background:#a24be0"></i>plus de 45°</span></div>
 <div id="lega" class="leg"><span><i style="background:#eb0a14"></i>50 morts</span><span><i style="background:#ff8c05"></i>31 morts</span><span><i style="background:#a044f4"></i>mortels, total inconnu</span><span><i style="background:#dfe2e6"></i>pas de chiffre</span></div>
 <section id="video" aria-label="Vidéo du passage"><div id="vcadre"></div><div id="vtxt"></div><div id="vclips"></div></section>
@@ -65,5 +66,5 @@ label.ch{display:flex;gap:9px;padding:4px 0;cursor:pointer;align-items:flex-star
  <div id="actes"><button id="lire" aria-label="Suivre la voie">▶</button><button id="bpov" aria-pressed="false" title="À hauteur d'yeux (P)">POV</button><button id="bvid" aria-pressed="false" title="POV à gauche, vidéo à droite">Vidéo</button><button id="bdet" aria-pressed="false">Détails</button><button id="breg" aria-expanded="false" aria-controls="reglages">Vue</button></div></div>
 <div id="cred">Relief et photos © IGN, tracé © OpenStreetMap, neige simulée</div>
 <div id="charge">Chargement de la montagne…</div>
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","./nav.js":"./nav.js?v=3","./videos.js":"./videos.js?v=3","./pistes360.js":"./pistes360.js?v=3","./passages.js":"./passages.js?v=3","./technique.js":"./technique.js?v=3","./accidents.js":"./accidents.js?v=3"}}</script>
-<script type="module" src="app.js?v=3"></script></body></html>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","./nav.js":"./nav.js?v=4","./videos.js":"./videos.js?v=4","./pistes360.js":"./pistes360.js?v=4","./passages.js":"./passages.js?v=4","./technique.js":"./technique.js?v=4","./accidents.js":"./accidents.js?v=4"}}</script>
+<script type="module" src="app.js?v=4"></script></body></html>
