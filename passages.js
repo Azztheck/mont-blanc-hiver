@@ -30,7 +30,7 @@ export const PASSAGES = [
     hiver: ["Câbles en partie sous la neige ou la glace", "Le passage où on fatigue le plus à la descente", "Vent de plus en plus fort vers le haut"],
     stop: "Trop lent ici : la descente du même passage de nuit est très sérieuse" },
   { id: 'gouter', nom: 'Refuges du Goûter', s: 9640, vue: [255, 330, 24], danger: 2,
-    texte: "Le refuge d'hiver est dans l'annexe, sur le site de l'ancien refuge, au bord de l'arête. Le grand refuge ovoïde, un peu plus loin, est fermé l'hiver. L'ancien refuge, démonté en juillet 2026, peut encore se voir sur le relief.",
+    texte: "Le refuge d'hiver est dans l'annexe, sur le site de l'ancien refuge, au bord de l'arête. Le grand refuge ovoïde, un peu plus loin, est fermé l'hiver. L'ancien refuge a été démonté en juillet 2026.",
     hiver: ["19 places, 10 € la nuit, à réserver", "La porte peut être bloquée par la neige : pelle obligatoire", "Corniches sur l'arête : rester côté large", "Nuit à 3800 m sans chauffage : gros duvet"],
     stop: "Mal de tête qui ne passe pas ou vomissements : on descend" },
   { id: 'dome', nom: 'Dôme du Goûter', s: 11925, vue: [330, 1100, 26], danger: 3,

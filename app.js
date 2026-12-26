@@ -1,6 +1,7 @@
-import { onglet as horaire } from './horaire.js?v=10';
-import { onglet as meteo } from './meteo.js?v=10';
-import topo from './ui/topo.js?v=10';
+import { onglet as horaire } from './horaire.js?v=11';
+import { onglet as meteo } from './meteo.js?v=11';
+import topo from './ui/topo.js?v=11';
+import { refuges } from './refuges.js?v=11';
 import * as THREE from 'three';
 import { Nav } from './nav.js';
 import { VIDEOS } from './videos.js';
@@ -9,7 +10,7 @@ import { PASSAGES, MATOS } from './passages.js';
 import { TECH, S as SRCT } from './technique.js';
 import { ZONES, SRC } from './accidents.js';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
-const [T, V] = await Promise.all(['tuiles.json', 'voie.json'].map(f => fetch(f).then(r => r.json())));
+const [T, V] = await Promise.all(['tuiles.json?v=11', 'voie.json?v=11'].map(f => fetch(f).then(r => r.json())));
 const N = T.n, S = T.s, NV = N + 1, petit = innerWidth < 900;
 // repère : x = est, z = -nord, y = altitude, origine au centre
 const PX = p => p[0] - S / 2, PZ = p => S / 2 - p[1];
@@ -19,7 +20,7 @@ const ren = new THREE.WebGLRenderer({ canvas: $('#vue'), antialias: true });
 ren.setPixelRatio(Math.min(devicePixelRatio, petit ? 1.5 : 1.25));
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(48, 1, 1, 40000);
 let sale = 3; const redessine = (n = 3) => { sale = Math.max(sale, n); };
-const ctl = new Nav(cam, ren.domElement, (x, z) => sol(x, z), () => redessine(), S);
+const ctl = new Nav(cam, ren.domElement, (x, z) => Math.max(sol(x, z), bati?.userData.toit(x, z) || 0), () => redessine(), S); let bati = null;
 
 // ---------- lumière et terrain ----------
 const vide = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); vide.needsUpdate = true;
@@ -78,6 +79,8 @@ void main(){
  c=mix(c,brume,1.-exp(-pow(d/30000.,1.35)));
  gl_FragColor=vec4(pow(aces(c),vec3(1./2.2)),1.);}`;
 
+bati = refuges(S, U); scene.add(bati);
+
 // index partagé : grille + jupes contre les fissures entre niveaux
 const idx = (() => { const a = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const p = j * NV + i; a.push(p, p + 1, p + NV, p + 1, p + NV + 1, p + NV); }
   const b = NV * NV, bord = [k => k, k => (NV - 1) * NV + k, k => k * NV, k => k * NV + NV - 1];
@@ -96,7 +99,7 @@ class Tuile {
     this.enf = `${l + 1}_${2 * i}_${2 * j}` in T.t ? [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => [l + 1, 2 * i + a, 2 * j + b]) : null;
   }
   async charge() {
-    const [b, im] = await Promise.all([fetch(`tuiles/${this.k}.bin`).then(r => r.arrayBuffer()), fetch(`tuiles/${this.k}.jpg`).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: 'flipY' }))]);
+    const [b, im] = await Promise.all([fetch(`tuiles/${this.k}.bin?v=11`).then(r => r.arrayBuffer()), fetch(`tuiles/${this.k}.jpg`).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: 'flipY' }))]);
     await new Promise(f => tours.push(f)); // 2 tuiles prêtes par image, pour éviter les à-coups
     const h = new Uint16Array(b), W = N + 3, sc = this.sc, r = this.c / N, nb = NV * NV, P = new Float32Array((nb + 4 * NV) * 3), M = new Int16Array((nb + 4 * NV) * 4);
     for (let j = 0, k = 0; j < NV; j++) for (let i = 0; i < NV; i++, k++) {
@@ -235,7 +238,7 @@ function povPas(dt) {
   if (voulu && (av || co || g || pov.auto)) prends(!pov.auto);
   if (synchro() && !(av || co || g)) { if (libre) tourne(ytTemps()); else if (tire) main = performance.now(); else if (performance.now() - main > 900) { if (main) { main = 0; ytDit('playVideo'); } if (yt.vu) suis360(dt); } }
   if (pov.auto) { posS = Math.min(LON, posS + vit * dt); const p = surVoie(posS), a = surVoie(Math.min(LON, posS + 14)); pov.x = p.x; pov.z = p.z; if (posS < LON - 14) { let e = Math.atan2(a.x - p.x, -(a.z - p.z)) - pov.lacet; e = Math.atan2(Math.sin(e), Math.cos(e)); if (!pov.tire) pov.lacet += e * Math.min(1, dt * 1.6); } if (posS >= LON) { pov.auto = false; $('#lire').textContent = '▶'; } bouge = true; }
-  else if (av || co || g) { const n = Math.hypot(av, co) || 1, u = g ? .012 / dt : 0, A = av / n + (g ? g[1] * u : 0), C = co / n + (g ? g[0] * u : 0), dx = Math.sin(pov.lacet) * A + Math.cos(pov.lacet) * C, dz = -Math.cos(pov.lacet) * A + Math.sin(pov.lacet) * C, b = S / 2 - 50; pov.x = clamp(pov.x + dx * vit * dt, -b, b); pov.z = clamp(pov.z + dz * vit * dt, -b, b);
+  else if (av || co || g) { const n = Math.hypot(av, co) || 1, u = g ? .012 / dt : 0, A = av / n + (g ? g[1] * u : 0), C = co / n + (g ? g[0] * u : 0), x0 = pov.x, z0 = pov.z, dx = Math.sin(pov.lacet) * A + Math.cos(pov.lacet) * C, dz = -Math.cos(pov.lacet) * A + Math.sin(pov.lacet) * C, b = S / 2 - 50; pov.x = clamp(pov.x + dx * vit * dt, -b, b); pov.z = clamp(pov.z + dz * vit * dt, -b, b); if (bati.userData.toit(pov.x, pov.z) && !bati.userData.toit(x0, z0)) { pov.x = x0; pov.z = z0; }
     let m = 1e18, j = 0; for (let i = 0; i < PTS.length; i++) { const d = (PTS[i].x - pov.x) ** 2 + (PTS[i].z - pov.z) ** 2; if (d < m) { m = d; j = i; } } posS = Math.min(LON, j * V.pas); pov.ecart = Math.sqrt(m); bouge = true; }
   const y = sol(pov.x, pov.z) + 1.75; if (pov.y === null) pov.y = y; const f = y - pov.y; pov.y = Math.max(y - .5, pov.y + f * Math.min(1, dt * 9)); if (Math.abs(f) > .01) redessine();
   cam.position.set(pov.x, pov.y, pov.z); const c = Math.cos(pov.tang); cam.lookAt(pov.x + Math.sin(pov.lacet) * c, pov.y + Math.sin(pov.tang), pov.z - Math.cos(pov.lacet) * c);
@@ -340,10 +343,12 @@ function agrandi() { const c = $('#vcadre'); c.style.setProperty('--k', clamp(Ma
 let son = false; const mettreSon = v => { son = v; ytDit(v ? 'unMute' : 'mute'); if (v) ytDit('setVolume', 80); };
 const ytDit = (func, ...args) => $('#vcadre iframe')?.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
 addEventListener('message', e => { const f = $('#vcadre iframe'); if (!f || e.source !== f.contentWindow || typeof e.data !== 'string') return; let d; try { d = JSON.parse(e.data); } catch { return; } const n = d.info; if (!n || typeof n !== 'object') return; yt.vu = true;
-  if (n.playerState !== undefined) { yt.t = ytTemps(); yt.ts = performance.now(); yt.etat = n.playerState; if (yt.etat === 1 && performance.now() - main > 800) libre = false; } if (n.currentTime !== undefined && performance.now() > (yt.saut || 0)) { yt.t = n.currentTime; yt.ts = performance.now(); } redessine(); });
+  if (n.playerState !== undefined) { yt.t = ytTemps(); yt.ts = performance.now(); yt.etat = n.playerState; if (yt.etat > 0) $('#vbloc')?.remove(); if (yt.etat === 1 && performance.now() - main > 800) libre = false; } if (n.currentTime !== undefined && performance.now() > (yt.saut || 0)) { yt.t = n.currentTime; yt.ts = performance.now(); } redessine(); });
 setInterval(() => { if (duo && yt.id && !yt.vu) $('#vcadre iframe')?.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); }, 250);
 function lance(id, t) { if (yt.id === id && yt.vu) { ytSaute(t); ytDit('playVideo'); return; } yt = { id, t, ts: performance.now(), etat: -1, k: -1 }; vise.a = null; son = false; if (pov) pov.regarde = false; agrandi();
-  $('#vcadre').innerHTML = `<iframe title="Vidéo 360" src="https://www.youtube-nocookie.com/embed/${id}?start=${t | 0}&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&hl=fr&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
+  $('#vcadre').innerHTML = `<iframe title="Vidéo 360" src="https://www.youtube-nocookie.com/embed/${id}?start=${t | 0}&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&hl=fr&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  // rien ne démarre au bout de 8 s : réseau coupé, ou YouTube demande une vérification
+  const o = yt; setTimeout(() => { if (yt === o && yt.etat === -1 && duo) $('#vcadre').insertAdjacentHTML('beforeend', `<div id="vbloc"><b>La vidéo ne démarre pas</b><p>YouTube demande peut-être de vérifier que tu n'es pas un robot, ou internet est coupé.</p><a href="https://www.youtube.com/watch?v=${id}&t=${t | 0}s" target="_blank" rel="noopener">Ouvrir sur YouTube</a></div>`), ['pointerdown', 'pointerup', 'click'].forEach(n => $('#vbloc').addEventListener(n, e => e.stopPropagation())); }, 8000); }
 function ytSaute(t) { yt.t = t; yt.ts = performance.now(); yt.saut = yt.ts + 500; yt.k = -1; ytDit('seekTo', t, true); }
 // ---------- vidéos 360 : la caméra de la vidéo tourne avec la POV (dans le lecteur YouTube, glisser à la souris ne tourne rien : ça met en pause) ----------
 const vise = { a: null, t: 0 }, RAD = Math.PI / 180, court = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -408,6 +413,6 @@ window.__mb = { sauter, redessine, az360: () => P360[yt.id] ? a360(yt.id, ytTemp
     el.addEventListener('pointerup', e => { if (!e.isTrusted || !d || e.button !== 2) return; const court = Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 5 && performance.now() - d[2] < 350; d = null; if (!court) return; tient = { e, el: el.id === 'etiq' ? ren.domElement : el }; document.body.classList.add('tient'); ev('pointerdown', e, tient.el); attend(); }); }
   addEventListener('pointerdown', e => e.isTrusted && lache(), true); addEventListener('pointermove', e => { if (!tient || !e.isTrusted) return; if (e.target !== tient.el) return lache(); tient.e = e; attend(); }, true); addEventListener('blur', lache); addEventListener('keydown', e => e.key === 'Escape' && lache()); }
 // ---------- interface (ui/topo.js) ----------
-topo({ MISE, son: mettreSon, P: PASSAGES, PTS, LON, pas: V.pas, temps, duree, va, ensemble, sauter, taille, redessine, onglet, details, duoOn, duoOff, povOn, videos: VIDEOS, vite: d => povVitesse(pov.v + d),
+topo({ pentes: V.pts.map(p => p[3]), MISE, son: mettreSon, P: PASSAGES, PTS, LON, pas: V.pas, temps, duree, va, ensemble, sauter, taille, redessine, onglet, details, duoOn, duoOff, povOn, videos: VIDEOS, vite: d => povVitesse(pov.v + d),
   fini: () => !$('#charge') || $('#charge').style.opacity === '0',
   etat: () => { const d = pov ? pov.lacet : Math.atan2(ctl.target.x - cam.position.x, -(ctl.target.z - cam.position.z)); return { i: courant, s: posS, alt: surVoie(posS).y, pente: V.pts[Math.min(PTS.length - 1, Math.round(posS / V.pas))][3], pov: !!pov, duo, auto: !!(marche || pov?.auto || duo && yt.etat === 1), az: ((d * 180 / Math.PI) % 360 + 360) % 360, kmh: pov ? VIT[pov.v] * 3.6 | 0 : 0, clip, son }; } });

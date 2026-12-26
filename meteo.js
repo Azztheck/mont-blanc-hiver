@@ -1,5 +1,5 @@
 // Météo : prévisions Open-Meteo (4 modèles), bulletin avalanche officiel (bra.json, lu chaque jour par robot/bra.py) croisé avec les pentes de la trace (expo.js)
-import { EXPO } from './expo.js?v=10';
+import { EXPO } from './expo.js?v=11';
 const M = { ecmwf_ifs025: 'Européen', gfs_seamless: 'Américain', icon_seamless: 'Allemand', meteofrance_seamless: 'Météo-France' };
 const NV = [850, 700, 600, 500], ET = [['Sommet', 4806], ['Vallot', 4362], ['Goûter', 3817], ['Tête Rousse', 3167]], RAD = Math.PI / 180, r = Math.round;
 export const VARS = NV.flatMap(l => ['temperature', 'wind_speed', 'wind_direction', 'geopotential_height'].map(v => `${v}_${l}hPa`)).join() + ',snowfall,cloud_cover,weather_code';
