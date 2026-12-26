@@ -1,18 +1,17 @@
 {
- "redige": "2026-12-25",
- "jour": "2026-12-26",
- "titre": "Humidification du manteau neigeux avec le soleil, quelques plaques à vent dans la neige récente en altitude.",
+ "redige": "2026-12-26",
+ "jour": "2026-12-27",
+ "titre": "Le vent d'ouest à nord se renforce et crée des nouvelles instabilités dans le manteau neigeux.",
  "haut": 2,
- "bas": 2,
- "alt": null,
- "phrase": "Indice de risque limité.",
+ "bas": 1,
+ "alt": 2000,
+ "phrase": "Au-dessus de 2000m indice de risque limité, plus bas indice faible.",
  "types": [
-  "neige ventée",
-  "neige humide"
+  "neige ventée"
  ],
- "plaques": 2400,
+ "plaques": null,
  "suite": {
-  "jour": "2026-12-27",
-  "indice": 3
+  "jour": "2026-12-28",
+  "indice": 2
  }
 }
