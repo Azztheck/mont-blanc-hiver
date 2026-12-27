@@ -1,7 +1,7 @@
 {
- "redige": "2026-12-26",
- "jour": "2026-12-27",
- "titre": "Le vent d'ouest à nord se renforce et crée des nouvelles instabilités dans le manteau neigeux.",
+ "redige": "2026-12-27",
+ "jour": "2026-12-28",
+ "titre": "Le vent crée des nouvelles instabilités dans la neige restée meuble.",
  "haut": 2,
  "bas": 1,
  "alt": 2000,
@@ -11,7 +11,7 @@
  ],
  "plaques": null,
  "suite": {
-  "jour": "2026-12-28",
+  "jour": "2026-12-29",
   "indice": 2
  }
 }
