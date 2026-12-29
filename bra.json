@@ -1,17 +1,17 @@
 {
- "redige": "2026-12-27",
- "jour": "2026-12-28",
- "titre": "Le vent crée des nouvelles instabilités dans la neige restée meuble.",
+ "redige": "2026-12-28",
+ "jour": "2026-12-29",
+ "titre": "Quelques instabilités dans la neige ventée.",
  "haut": 2,
  "bas": 1,
- "alt": 2000,
- "phrase": "Au-dessus de 2000m indice de risque limité, plus bas indice faible.",
+ "alt": 2100,
+ "phrase": "Au-dessus de 2100m indice de risque limité, plus bas indice faible.",
  "types": [
   "neige ventée"
  ],
- "plaques": null,
+ "plaques": 2100,
  "suite": {
-  "jour": "2026-12-29",
+  "jour": "2026-12-30",
   "indice": 2
  }
 }
