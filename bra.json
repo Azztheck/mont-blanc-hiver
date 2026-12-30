@@ -1,17 +1,17 @@
 {
- "redige": "2026-12-29",
- "jour": "2026-12-30",
- "titre": "Quelques départs en neige humide sous 1800 m. nouvelles instabilités dans la neige récente.",
- "haut": 2,
+ "redige": "2026-12-30",
+ "jour": "2026-12-31",
+ "titre": "Instabilités de plus en plus nombreuses dans la neige fraiche",
+ "haut": 3,
  "bas": 2,
- "alt": null,
- "phrase": "Indice de risque limité.",
+ "alt": 1800,
+ "phrase": "Au-dessus de 1800m indice de risque marqué, plus bas indice limité.",
  "types": [
   "neige ventée"
  ],
  "plaques": null,
  "suite": {
-  "jour": "2026-12-31",
+  "jour": "2027-01-01",
   "indice": 3
  }
 }
