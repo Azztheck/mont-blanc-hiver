@@ -1,17 +1,17 @@
 {
- "redige": "2026-12-31",
- "jour": "2027-01-01",
- "titre": "Instabilités de plus en plus nombreuses dans la neige fraiche",
+ "redige": "2027-01-01",
+ "jour": "2027-01-02",
+ "titre": "Très nombreuses instabilités dans la neige fraîche.",
  "haut": 4,
  "bas": 4,
  "alt": null,
- "phrase": "Indice de risque marqué évoluant en fort.",
+ "phrase": "Indice de risque fort.",
  "types": [
   "neige fraîche"
  ],
  "plaques": null,
  "suite": {
-  "jour": "2027-01-02",
+  "jour": "2027-01-03",
   "indice": 4
  }
 }
