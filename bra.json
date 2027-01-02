@@ -1,6 +1,6 @@
 {
- "redige": "2027-01-01",
- "jour": "2027-01-02",
+ "redige": "2027-01-02",
+ "jour": "2027-01-03",
  "titre": "Très nombreuses instabilités dans la neige fraîche.",
  "haut": 4,
  "bas": 4,
@@ -11,7 +11,7 @@
  ],
  "plaques": null,
  "suite": {
-  "jour": "2027-01-03",
-  "indice": 4
+  "jour": "2027-01-04",
+  "indice": 3
  }
 }
